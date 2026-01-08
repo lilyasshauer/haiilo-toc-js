@@ -1,0 +1,12 @@
+{
+  "name": "haiilo-toc",
+  "author": "Lily Asshauer",
+  "version": "1.0.0",
+  "private": true,
+  "devDependencies": {
+    "esbuild": "^0.27.2"
+  },
+  "scripts": {
+    "minify": "mkdir -p dist && esbuild toc.js --minify --format=iife --drop:console --outfile=dist/toc.min.js"
+  }
+}
