@@ -5,6 +5,8 @@ A small JS utility to generate a table of contents on Haiilo wiki pages.
 
 > **Note:** This project is not affiliated with, endorsed, or sponsored by Haiilo. It is an independent utility created to enhance the user experience on Haiilo wiki pages.
 
+Limitation: The script currently only works with RTF text field widgets on wiki pages (wikis are built with those by default). The script can handle multiple RTF widgets.
+
 ## Minify the script
 
 Prerequisites:
@@ -36,7 +38,7 @@ After minifying the script, inject it into your Haiilo instance using the tracki
 3. Copy the contents of `dist/toc.min.js` and paste it wrappend inside a `<script>` tag, into the tracking code field
 4. Save your changes
 
-The script will automatically generate a table of contents on wiki pages that contain more than 2 headers.
+The script will automatically generate a table of contents on wiki pages that contain more than 2 headers. The script does not permanently alter content - the TOC is only temporary.
 
 ### Alternative: Browser Extension
 
