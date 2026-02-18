@@ -19,11 +19,11 @@ function getTocTitle() {
 
 // Condition: more than two headers or toc-flag set
 function shouldCreateToc() {
+  headers = document.querySelectorAll(`${containerSelector} :is(${headerSelector})`);
   if (document.getElementById('enable-toc')) {
     console.log('[TOC Check] 🎌 enable-toc flag found');
     return true;
   }
-  headers = document.querySelectorAll(`${containerSelector} :is(${headerSelector})`);
   console.log(`[TOC Check] 📊 Found ${headers.length} headers (need >2 to create TOC)`);
   return headers.length > 2;
 }
