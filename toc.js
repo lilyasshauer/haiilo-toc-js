@@ -94,7 +94,7 @@ function generateCoyoTOC() {
   });
 
   // Build TOC HTML
-  let tocHtml = `<h3>${getTocTitle()}</h3><ul style="padding-left:1rem; display: flex; flex-direction: column; gap: 0.2rem;" class="toc-list">`;
+  let tocHtml = `<h3 id="toc-js">${getTocTitle()}</h3><ul style="padding-left:1rem; display: flex; flex-direction: column; gap: 0.2rem;" class="toc-list">`;
 
   allHeaders.forEach((header) => {
     const rawText = header.textContent?.trim();
