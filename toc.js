@@ -96,14 +96,16 @@ function generateCoyoTOC() {
   // Build TOC HTML
   let tocHtml = `<h3 id="toc-js">${getTocTitle()}</h3><ul style="padding-left:1rem; display: flex; flex-direction: column; gap: 0.2rem;" class="toc-list">`;
 
+  const minLevel = Math.min(...allHeaders.map(h => parseInt(h.tagName.substring(1), 10)));
+
   allHeaders.forEach((header) => {
     const rawText = header.textContent?.trim();
     if (!rawText) return;
     const text = escapeHtml(rawText);
-    
+
     const level = parseInt(header.tagName.substring(1), 10);
-    const indent = (level - 1) * 12;
-    const listStyle = level < 3 ? 'disc' : 'circle';
+    const indent = (level - minLevel) * 12;
+    const listStyle = (level - minLevel) < 1 ? 'disc' : 'circle';
     tocHtml += `<li style="margin-left: ${indent}px; list-style-type: ${listStyle};"><a href="#${header.id}" class="toc-link" style="text-decoration: underline;">${text}</a></li>`;
   });
 
