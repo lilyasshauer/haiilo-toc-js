@@ -5,7 +5,7 @@ A small JS utility to generate a table of contents on Haiilo wiki pages.
 
 > **Note:** This project is not affiliated with, endorsed, or sponsored by Haiilo. It is an independent utility created to enhance the user experience on Haiilo wiki pages.
 
-Limitation: The script currently only works with RTF text field widgets on wiki pages (wikis are built with those by default). The script can handle multiple RTF widgets.
+Limitation: The script currently only works with RTF text field widgets (both the Froala `coyo-rich-text-editor-widget` and the CKEditor `coyo-rich-text-ckeditor-widget`) on wiki pages (wikis are built with those by default). The script can handle multiple RTF widgets.
 
 ## Minify the script
 
@@ -73,7 +73,7 @@ The script uses nested MutationObservers to handle asynchronous content loading:
 #### Tier 2: `contentObserver`
 
 - **Target:** `.wiki-article` element
-- **Purpose:** Watch for rich text containers (`coyo-rich-text-editor-widget .rte-html-container`) that hold the actual headers
+- **Purpose:** Watch for rich text containers (`.rte-html-container` inside `coyo-rich-text-editor-widget` or `coyo-rich-text-ckeditor-widget`) that hold the actual headers
 - **Triggers:** When matching content nodes are added
 - **Debouncing:** 50ms delay prevents duplicate TOC generation during rapid DOM updates
 
@@ -98,6 +98,6 @@ URL change → attachWikiObserver()
 
 - **Threshold:** Requires > 2 headers OR presence of `#enable-toc` element
 - **ID Assignment:** Each header gets a stable ID (`toc-{index}-{slug}`) for anchor links
-- **Insertion Point:** After `.wiki-article-headline`, before main content
+- **Insertion Point:** After the article title (`[data-test="wiki-article-title-details-view"]`), before main content
 - **Smooth Scrolling:** Click handlers with 65px offset for fixed headers
 - **Localization:** Title switches between "Table of Contents" (English) and "Inhaltsverzeichnis" (German) based on `document.documentElement.lang`

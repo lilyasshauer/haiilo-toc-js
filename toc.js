@@ -1,4 +1,5 @@
-const containerSelector = "coyo-rich-text-editor-widget .rte-html-container";
+// Froala (legacy) and CKEditor rich text widgets
+const containerSelector = ":is(coyo-rich-text-editor-widget, coyo-rich-text-ckeditor-widget) .rte-html-container";
 const headerSelector = "h1,h2,h3,h4,h5,h6";
 const TOC_MARKER_ID = "fhs-toc-generated";
 const WIKI_PATTERN = /\/pages\/.*\/apps\/wiki\//;
@@ -57,7 +58,7 @@ function createTocSection(tocContent) {
     <div coyomentionpeek class="rte-html-container fr-view cat-article">
       ${tocContent}
     </div>
-    <div style=" border;border-top-style: solid;border-top-width: 1px;margin-top: 0.75rem;border-color: rgba(105, 118, 135, 0.25);"></div>
+    <div style=" border;border-top-style: solid;border-top-width: 1px;margin-top: 1.5rem;border-color: rgba(105, 118, 135, 0.25);"></div>
   `;
 
   return section;
@@ -117,13 +118,13 @@ function generateCoyoTOC() {
   const wikiArticle = document.querySelector('.wiki-article');
   if (!wikiArticle) return;
 
-  const headline = wikiArticle.querySelector('.wiki-article-headline');
-  if (headline && headline.parentNode) {
-      headline.parentNode.parentNode.insertBefore(tocSection, headline.parentNode.nextElementSibling);
-      console.log('[TOC] ✨ TOC successfully inserted into DOM');
-    } else {
-      console.log('[TOC] ⚠️ Could not find headline insertion point');
-    }
+  const headline = wikiArticle.querySelector('[data-test="wiki-article-title-details-view"]');
+  if (headline) {
+    headline.after(tocSection);
+    console.log('[TOC] ✨ TOC successfully inserted into DOM');
+  } else {
+    console.log('[TOC] ⚠️ Could not find headline insertion point');
+  }
 
   // Add click handlers for smooth scrolling
   const tocLinks = tocSection.querySelectorAll('.toc-link');
